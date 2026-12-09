@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AmbientesIndexRouteImport } from './routes/ambientes/index'
+import { Route as AmbientesSlugRouteImport } from './routes/ambientes/$slug'
+import { Route as ProdutoSlugRouteImport } from './routes/produto/$slug'
+import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogoRoute = CatalogoRouteImport.update({
+  id: '/catalogo',
+  path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AmbientesIndexRoute = AmbientesIndexRouteImport.update({
+  id: '/ambientes/',
+  path: '/ambientes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AmbientesSlugRoute = AmbientesSlugRouteImport.update({
+  id: '/ambientes/$slug',
+  path: '/ambientes/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
+  id: '/produto/$slug',
+  path: '/produto/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
+  id: '/api/public/media/$',
+  path: '/api/public/media/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/ambientes/$slug': typeof AmbientesSlugRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
+  '/ambientes/': typeof AmbientesIndexRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/ambientes/$slug': typeof AmbientesSlugRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
+  '/ambientes': typeof AmbientesIndexRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/ambientes/$slug': typeof AmbientesSlugRoute
+  '/produto/$slug': typeof ProdutoSlugRoute
+  '/ambientes/': typeof AmbientesIndexRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/catalogo'
+    | '/sitemap.xml'
+    | '/ambientes/$slug'
+    | '/produto/$slug'
+    | '/ambientes/'
+    | '/api/public/media/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/catalogo'
+    | '/sitemap.xml'
+    | '/ambientes/$slug'
+    | '/produto/$slug'
+    | '/ambientes'
+    | '/api/public/media/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/catalogo'
+    | '/sitemap.xml'
+    | '/ambientes/$slug'
+    | '/produto/$slug'
+    | '/ambientes/'
+    | '/api/public/media/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CatalogoRoute: typeof CatalogoRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  AmbientesSlugRoute: typeof AmbientesSlugRoute
+  ProdutoSlugRoute: typeof ProdutoSlugRoute
+  AmbientesIndexRoute: typeof AmbientesIndexRoute
+  ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogo': {
+      id: '/catalogo'
+      path: '/catalogo'
+      fullPath: '/catalogo'
+      preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ambientes/': {
+      id: '/ambientes/'
+      path: '/ambientes'
+      fullPath: '/ambientes/'
+      preLoaderRoute: typeof AmbientesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ambientes/$slug': {
+      id: '/ambientes/$slug'
+      path: '/ambientes/$slug'
+      fullPath: '/ambientes/$slug'
+      preLoaderRoute: typeof AmbientesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produto/$slug': {
+      id: '/produto/$slug'
+      path: '/produto/$slug'
+      fullPath: '/produto/$slug'
+      preLoaderRoute: typeof ProdutoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/media/$': {
+      id: '/api/public/media/$'
+      path: '/api/public/media/$'
+      fullPath: '/api/public/media/$'
+      preLoaderRoute: typeof ApiPublicMediaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CatalogoRoute: CatalogoRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  AmbientesSlugRoute: AmbientesSlugRoute,
+  ProdutoSlugRoute: ProdutoSlugRoute,
+  AmbientesIndexRoute: AmbientesIndexRoute,
+  ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
