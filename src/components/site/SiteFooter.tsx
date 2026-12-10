@@ -28,9 +28,18 @@ export function SiteFooter({
             loading="lazy"
             className="-ml-2 h-24 w-auto"
           />
-          <p className="mt-6 max-w-xs text-sm leading-relaxed text-ink-muted">
-            Mosaicos espanhóis selecionados para projetos que valorizam detalhe, matéria e tradição.
-          </p>
+          <p className="mt-6 max-w-xs text-base leading-relaxed text-ink-muted">Mosaico de acabamento espanhol.</p>
+          {whatsappUrl ? (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-11 items-center gap-3 text-base text-ink-foreground/90 transition-colors hover:text-brand"
+            >
+              <MessageCircle className="size-4 shrink-0 text-brand" strokeWidth={1.5} />
+              Fale connosco pelo WhatsApp
+            </a>
+          ) : null}
         </div>
 
         <div>
