@@ -19,7 +19,7 @@ export function StoresSection({ settings }: { settings: SiteSettings | undefined
     STORES.length > 0
       ? STORES
       : settings?.address
-        ? [{ id: "principal", name: "NOSSO LAR", location: "", address: settings.address, phone: settings.phone_number }]
+        ? [{ id: "principal", name: "NOSSO LAR", location: "", address: settings.address, phones: settings.phone_number ? [settings.phone_number] : [] }]
         : [];
 
   return (
@@ -63,7 +63,8 @@ export function StoresSection({ settings }: { settings: SiteSettings | undefined
             </Reveal>
           ) : (
             stores.map((store, index) => {
-              const tel = buildTelUrl(store.phone);
+              const phones = (store.phones ?? []).filter((n) => buildTelUrl(n));
+              const firstTel = phones[0] ? buildTelUrl(phones[0]) : null;
               const maps = directionsUrl(store);
               return (
                 <Reveal key={store.id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
@@ -89,12 +90,12 @@ export function StoresSection({ settings }: { settings: SiteSettings | undefined
                         <MapPin className="mt-1 size-4 shrink-0 text-brand" strokeWidth={1.5} />
                         <span className="whitespace-pre-line">{store.address}</span>
                       </li>
-                      {tel ? (
-                        <li className="flex items-center gap-3">
+                      {phones.map((number) => (
+                        <li key={number} className="flex items-center gap-3">
                           <Phone className="size-4 shrink-0 text-brand" strokeWidth={1.5} />
-                          <a href={tel} className="link-underline">{store.phone}</a>
+                          <a href={buildTelUrl(number) ?? undefined} className="link-underline">{number}</a>
                         </li>
-                      ) : null}
+                      ))}
                     </ul>
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                       {maps ? (
@@ -102,8 +103,8 @@ export function StoresSection({ settings }: { settings: SiteSettings | undefined
                           <Navigation className="size-4" strokeWidth={1.5} /> Como chegar
                         </a>
                       ) : null}
-                      {tel ? (
-                        <a href={tel} className={ctaOutlineLight}>Ligar</a>
+                      {firstTel ? (
+                        <a href={firstTel} className={ctaOutlineLight}>Ligar</a>
                       ) : null}
                     </div>
                   </div>

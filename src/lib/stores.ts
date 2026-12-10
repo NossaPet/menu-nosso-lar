@@ -5,11 +5,28 @@ export interface Store {
   name: string;
   location: string;
   address: string;
-  phone?: string;
+  /** Um ou mais telefones. */
+  phones?: string[];
   /** URL da fotografia da loja. */
   photoUrl?: string;
   /** Link de direções; se vazio, usa-se uma pesquisa no Google Maps pela morada. */
   mapsUrl?: string;
 }
 
-export const STORES: Store[] = [];
+// Dados fornecidos pela loja (cartão "Visite uma loja"). Fotografias: acrescentar em photoUrl.
+export const STORES: Store[] = [
+  {
+    id: "camama",
+    name: "NOSSO LAR · Camama",
+    location: "Camama",
+    address: "Estrada Principal da Camama 1\nFrente ao Multicenter",
+    phones: ["+244 929 819 770", "+244 929 836 105"],
+  },
+  {
+    id: "zango",
+    name: "NOSSO LAR · Zango",
+    location: "Zango 0",
+    address: "Zango 0, dentro do Parque do Alimenta Angola",
+    phones: ["+244 929 819 770", "+244 929 836 105"],
+  },
+];
