@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Public catalog reads go through `src/lib/catalog.functions.ts` (server, publishable key, RLS as anon); one `catalogQuery` feeds every public page. Why: SSR/SEO and a single cache to invalidate.
+- Admin reads/writes use the browser Supabase client in `src/lib/admin-api.ts`, authorised only by RLS (`has_role(auth.uid(), 'admin')`). Why: no privileged server path to audit; never use `supabaseAdmin` for admin CRUD.
+- Admin role is granted only by the `auth.users` trigger from `public.admin_emails` after e-mail confirmation. Why: nobody can self-register as admin; add admins by inserting into that table.
+- The `catalog` storage bucket is private (workspace blocks public buckets); images are served read-only by `src/routes/api/public/media/$.ts` and stored in the DB as `/api/public/media/<path>`. Why: writes stay admin-only via storage policies.
+- Images are validated, resized and re-encoded to WebP in the browser (`src/lib/image-upload.ts`) before upload.
+- Formatting and contact links (price per box, WhatsApp message) live in `src/lib/format.ts` with tests in `src/test/format.test.ts`.
+- Public UI in `src/components/site`, admin UI in `src/components/admin`; admin routes under `src/routes/_authenticated/admin`.
+- Design tokens only (`brand`, `ink`, `font-display`); UI copy in Portuguese.
