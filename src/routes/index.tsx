@@ -97,7 +97,7 @@ function Index() {
             ].map(([term, detail]) => (
               <div key={term}>
                 <dt className="eyebrow text-brand">{term}</dt>
-                <dd className="mt-2 text-sm leading-snug text-ink-foreground/70">{detail}</dd>
+                <dd className="mt-2 text-base leading-snug text-ink-foreground/75">{detail}</dd>
               </div>
             ))}
           </dl>

@@ -44,7 +44,7 @@ export function SiteFooter({
 
         <div>
           <h2 className="eyebrow text-brand">Navegação</h2>
-          <ul className="mt-6 space-y-3 text-sm text-ink-muted">
+          <ul className="mt-6 space-y-3 text-base text-ink-muted">
             <li>
               <Link to="/" className="transition-colors hover:text-ink-foreground">
                 Início
@@ -65,7 +65,7 @@ export function SiteFooter({
 
         <div>
           <h2 className="eyebrow text-brand">Ambientes</h2>
-          <ul className="mt-6 space-y-3 text-sm text-ink-muted">
+          <ul className="mt-6 space-y-3 text-base text-ink-muted">
             {environments.slice(0, 8).map((environment) => (
               <li key={environment.id}>
                 <Link
@@ -83,7 +83,7 @@ export function SiteFooter({
         <div>
           <h2 className="eyebrow text-brand">Contato</h2>
           {hasContact ? (
-            <ul className="mt-6 space-y-4 text-sm text-ink-muted">
+            <ul className="mt-6 space-y-4 text-base text-ink-muted">
               {whatsappUrl ? (
                 <li>
                   <a
@@ -124,7 +124,7 @@ export function SiteFooter({
               ) : null}
             </ul>
           ) : (
-            <p className="mt-6 text-sm leading-relaxed text-ink-muted">
+            <p className="mt-6 text-base leading-relaxed text-ink-muted">
               Os contatos da loja serão publicados em breve.
             </p>
           )}
