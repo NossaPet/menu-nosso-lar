@@ -61,8 +61,8 @@ function Index() {
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/45 to-ink/10" />
         <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-24">
           <p className="eyebrow rise-in inline-flex items-center gap-3 border border-ink-foreground/20 bg-ink/40 px-4 py-2.5 text-brand backdrop-blur-sm">
-            <span aria-hidden className="size-1.5 bg-brand" />
-            Mosaicos espanhóis
+            <span aria-hidden className="text-base leading-none">🇪🇸</span>
+            Mosaicos de acabamento espanhol
           </p>
           <h1
             className="rise-in mt-6 max-w-4xl font-display text-[3.5rem] leading-[0.95] tracking-tight text-balance sm:text-7xl lg:text-[7.5rem]"
