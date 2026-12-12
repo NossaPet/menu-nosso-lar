@@ -19,7 +19,7 @@ export function SiteHeader({ whatsappUrl }: { whatsappUrl: string | null }) {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="hidden min-h-11 items-center border border-brand px-5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand transition-colors duration-500 hover:bg-brand hover:text-brand-foreground md:inline-flex"
+      className="hidden min-h-11 items-center rounded-full border border-brand px-5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand transition-colors duration-500 hover:bg-brand hover:text-brand-foreground md:inline-flex"
     >
       Fale conosco
     </a>
@@ -27,7 +27,7 @@ export function SiteHeader({ whatsappUrl }: { whatsappUrl: string | null }) {
     <Link
       to="/"
       hash="contato"
-      className="hidden min-h-11 items-center border border-brand px-5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand transition-colors duration-500 hover:bg-brand hover:text-brand-foreground md:inline-flex"
+      className="hidden min-h-11 items-center rounded-full border border-brand px-5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-brand transition-colors duration-500 hover:bg-brand hover:text-brand-foreground md:inline-flex"
     >
       Fale conosco
     </Link>
@@ -94,7 +94,7 @@ export function SiteHeader({ whatsappUrl }: { whatsappUrl: string | null }) {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rise-in mt-8 inline-flex min-h-12 items-center justify-center bg-brand px-6 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-brand-foreground"
+                    className="rise-in mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-brand-foreground"
                     style={{ animationDelay: "420ms" }}
                   >
                     Fale conosco

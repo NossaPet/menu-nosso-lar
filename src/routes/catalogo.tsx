@@ -118,7 +118,7 @@ function CatalogPage() {
                 })
               }
               placeholder="Buscar por nome ou código"
-              className="h-13 w-full border border-input bg-background pl-11 pr-4 text-sm outline-hidden transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground"
+              className="h-13 w-full rounded-full border border-input bg-background pl-11 pr-4 text-sm outline-hidden transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground"
             />
           </label>
           <label className="flex items-center gap-3">
@@ -135,7 +135,7 @@ function CatalogPage() {
                   replace: true,
                 })
               }
-              className="h-13 min-w-0 flex-1 border border-input bg-background px-4 text-sm outline-hidden transition-colors duration-300 focus:border-foreground md:w-52"
+              className="h-13 min-w-0 flex-1 rounded-full border border-input bg-background px-4 text-sm outline-hidden transition-colors duration-300 focus:border-foreground md:w-52"
             >
               {SORTS.map((sort) => (
                 <option key={sort.value} value={sort.value}>
@@ -227,7 +227,7 @@ function CatalogPage() {
                   <button
                     type="button"
                     onClick={() => void navigate({ to: ".", search: {}, replace: true })}
-                    className="inline-flex min-h-12 items-center bg-ink px-7 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ink-foreground transition-colors hover:bg-brand hover:text-brand-foreground"
+                    className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ink-foreground transition-colors hover:bg-brand hover:text-brand-foreground"
                   >
                     Limpar filtros
                   </button>

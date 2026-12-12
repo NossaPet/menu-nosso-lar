@@ -18,7 +18,7 @@ export function EnvironmentCard({
       to="/ambientes/$slug"
       params={{ slug: environment.slug }}
       className={cn(
-        "group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden bg-ink text-ink-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+        "group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl bg-ink text-ink-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
     >

@@ -10,7 +10,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="mx-auto flex max-w-xl flex-col items-center border border-dashed border-foreground/15 px-8 py-20 text-center">
+    <div className="mx-auto flex max-w-xl flex-col items-center rounded-3xl border border-dashed border-foreground/15 px-8 py-20 text-center">
       <span aria-hidden className="grid grid-cols-2 gap-1">
         <span className="size-4 bg-foreground" />
         <span className="size-4 bg-brand" />

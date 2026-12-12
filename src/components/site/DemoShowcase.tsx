@@ -9,7 +9,7 @@ export function DemoShowcase() {
   return (
     // data-nosnippet: evita que motores de pesquisa tratem estes exemplos como produtos reais.
     <div data-demo="true" data-nosnippet className="mt-14">
-      <p className="mb-8 inline-block border border-brand-deep/40 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-brand-deep">
+      <p className="mb-8 inline-block rounded-full border border-brand-deep/40 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-brand-deep">
         Exemplos ilustrativos · catálogo real em preparação
       </p>
       <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">

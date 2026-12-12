@@ -98,7 +98,7 @@ export function Lightbox({
               type="button"
               onClick={() => step(-1)}
               aria-label="Fotografia anterior"
-              className="inline-flex size-11 items-center justify-center border border-ink-foreground/25 hover:border-brand hover:text-brand"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-ink-foreground/25 hover:border-brand hover:text-brand"
             >
               <ChevronLeft className="size-5" strokeWidth={1.5} />
             </button>
@@ -106,7 +106,7 @@ export function Lightbox({
               type="button"
               onClick={() => step(1)}
               aria-label="Próxima fotografia"
-              className="inline-flex size-11 items-center justify-center border border-ink-foreground/25 hover:border-brand hover:text-brand"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-ink-foreground/25 hover:border-brand hover:text-brand"
             >
               <ChevronRight className="size-5" strokeWidth={1.5} />
             </button>

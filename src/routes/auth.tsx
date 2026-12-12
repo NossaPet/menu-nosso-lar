@@ -118,7 +118,7 @@ function AuthPage() {
       <div className="hidden flex-col justify-between p-12 lg:flex">
         <img src={logo.url} alt="NOSSO LAR" width={600} height={400} className="h-28 w-auto self-start" />
         <p className="max-w-md font-display text-5xl leading-tight">
-          Painel do catálogo de <em className="text-brand">mosaicos espanhóis.</em>
+          Painel do catálogo de <em className="not-italic text-brand">mosaicos espanhóis.</em>
         </p>
       </div>
 

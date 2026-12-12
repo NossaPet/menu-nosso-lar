@@ -12,7 +12,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
     <Link
       to="/produto/$slug"
       params={{ slug: product.slug }}
-      className="group flex h-full flex-col border border-border bg-card transition-all duration-700 ease-soft hover:-translate-y-1 hover:border-foreground/20 hover:shadow-lift focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-all duration-700 ease-soft hover:-translate-y-1 hover:border-foreground/20 hover:shadow-lift focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
         {product.image_url ? (
@@ -30,18 +30,18 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
           </div>
         )}
         {!product.in_stock ? (
-          <span className="absolute left-4 top-4 bg-ink px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-ink-foreground">
+          <span className="absolute left-4 top-4 rounded-full bg-ink px-3 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-ink-foreground">
             Indisponível
           </span>
         ) : null}
-        <span className="absolute bottom-4 right-4 inline-flex size-11 translate-y-3 items-center justify-center bg-brand text-brand-foreground opacity-0 transition-all duration-500 ease-soft group-hover:translate-y-0 group-hover:opacity-100">
+        <span className="absolute bottom-4 right-4 inline-flex size-11 translate-y-3 rounded-full items-center justify-center bg-brand text-brand-foreground opacity-0 transition-all duration-500 ease-soft group-hover:translate-y-0 group-hover:opacity-100">
           <ArrowUpRight className="size-5" strokeWidth={1.5} />
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
         <p className="eyebrow text-muted-foreground">Ref. {product.reference_code}</p>
-        <h3 className="mt-3 font-display text-2xl leading-tight text-foreground">{product.name}</h3>
+        <h3 className="mt-3 font-display text-xl leading-tight text-foreground">{product.name}</h3>
 
         <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
           {product.pieces_per_box != null ? (

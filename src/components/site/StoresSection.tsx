@@ -47,7 +47,7 @@ export function StoresSection({ settings }: { settings: SiteSettings | undefined
             <Reveal className="grid gap-8 lg:grid-cols-2">
               <div
                 aria-hidden
-                className="aspect-[4/3] w-full border border-ink-foreground/15"
+                className="aspect-[4/3] w-full rounded-3xl border border-ink-foreground/15"
                 style={{
                   backgroundImage: "repeating-conic-gradient(var(--ink-soft) 0 25%, transparent 0 50%)",
                   backgroundSize: "48px 48px",

@@ -60,15 +60,15 @@ function Index() {
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/45 to-ink/10" />
         <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-24">
-          <p className="eyebrow rise-in inline-flex items-center gap-3 border border-ink-foreground/20 bg-ink/40 px-4 py-2.5 text-brand backdrop-blur-sm">
+          <p className="eyebrow rise-in inline-flex items-center gap-3 rounded-full border border-ink-foreground/20 bg-ink/40 px-4 py-2.5 text-brand backdrop-blur-sm">
             <span aria-hidden className="text-base leading-none">🇪🇸</span>
             Mosaicos de acabamento espanhol
           </p>
           <h1
-            className="rise-in mt-6 max-w-4xl font-display text-[3.5rem] leading-[0.95] tracking-tight text-balance sm:text-7xl lg:text-[7.5rem]"
+            className="rise-in mt-6 max-w-4xl font-display text-5xl leading-[1.02] text-balance sm:text-5xl lg:text-6xl"
             style={{ animationDelay: "150ms" }}
           >
-            A arte do mosaico, <em className="text-brand">no seu lar.</em>
+            A arte do mosaico, <em className="not-italic text-brand">no seu lar.</em>
           </h1>
           <p
             className="rise-in mt-8 max-w-xl text-base leading-relaxed text-ink-foreground/80 sm:text-lg"
@@ -114,7 +114,7 @@ function Index() {
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow flex items-center gap-4 text-brand-deep"><span className="font-display text-xl tracking-normal">01</span><span aria-hidden className="h-px w-10 bg-current opacity-50" />Ambientes de aplicação</p>
-            <h2 className="mt-5 max-w-2xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">
+            <h2 className="mt-5 max-w-2xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
               Um mosaico para cada espaço.
             </h2>
           </div>
@@ -158,7 +158,7 @@ function Index() {
           <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow flex items-center gap-4 text-brand-deep"><span className="font-display text-xl tracking-normal">02</span><span aria-hidden className="h-px w-10 bg-current opacity-50" />Produtos em destaque</p>
-              <h2 className="mt-5 max-w-2xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">
+              <h2 className="mt-5 max-w-2xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
                 Seleção NOSSO LAR.
               </h2>
             </div>
@@ -192,7 +192,7 @@ function Index() {
         <div className="mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 sm:py-32">
           <Reveal>
             <p className="eyebrow flex items-center gap-4 text-brand-deep"><span className="font-display text-xl tracking-normal">04</span><span aria-hidden className="h-px w-10 bg-current opacity-50" />Contato</p>
-            <h2 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl">
+            <h2 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
               Vamos conversar sobre o seu projeto?
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">

@@ -32,7 +32,7 @@ export function PageHero({
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <p className="eyebrow rise-in text-brand">{eyebrow}</p>
         <h1
-          className="rise-in mt-5 max-w-3xl font-display text-5xl leading-[1.02] sm:text-7xl"
+          className="rise-in mt-5 max-w-3xl font-display text-4xl leading-[1.05] sm:text-6xl"
           style={{ animationDelay: "120ms" }}
         >
           {title}
