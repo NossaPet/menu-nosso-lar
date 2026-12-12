@@ -8,8 +8,9 @@ export function formatPrice(value: number | null | undefined): string | null {
     maximumFractionDigits: 2,
     useGrouping: true,
   }).format(value);
-  return `€ ${formatted.replace(/\u00a0|\u202f/g, ".")}`;
+  return `${formatted.replace(/\u00a0|\u202f/g, ".")} Kz`;
 }
+
 
 /** Decimal with a comma, e.g. 0.8 -> "0,80". */
 export function formatDecimal(value: number | null | undefined, digits = 2): string | null {
