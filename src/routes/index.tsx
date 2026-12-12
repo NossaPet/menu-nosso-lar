@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight } from "lucide-react";
 
-import hero from "@/assets/hero.webp.asset.json";
+import hero from "@/assets/sala-inicial.webp.asset.json";
 import { RouteError, RouteNotFound } from "@/components/RouteStates";
 import { ContactForm } from "@/components/site/ContactForm";
 import { DemoShowcase } from "@/components/site/DemoShowcase";
@@ -52,10 +52,10 @@ function Index() {
       <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-ink text-ink-foreground">
         <img
           src={hero.url}
-          alt="Sala com piso em mosaico espanhol preto, branco e verde"
+          alt="Sala de estar com piso claro polido, sofá bege e iluminação quente"
           fetchPriority="high"
-          width={1792}
-          height={1008}
+          width={1448}
+          height={1086}
           className="hero-zoom absolute inset-0 -z-20 size-full object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/45 to-ink/10" />
