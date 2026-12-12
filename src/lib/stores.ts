@@ -31,6 +31,9 @@ export const STORES: Store[] = [
     location: "Zango 0",
     address: "Zango 0, dentro do Parque do Alimenta Angola",
     phones: ["+244 929 836 105"],
+
+           mapsUrl: "https://maps.app.goo.gl/j4ErRWJvRta4Vzjy7",
+
         photoUrl: "/zango.jfif", // <--- adicione aqui
 
     
