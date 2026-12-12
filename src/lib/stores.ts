@@ -21,6 +21,8 @@ export const STORES: Store[] = [
     location: "Camama",
     address: "Estrada Principal da Camama 1\nFrente ao Multicenter",
     phones: ["+244 929 819 770", "+244 929 836 105"],
+        photoUrl: "/camama.jpg", // <--- adicione aqui
+
   },
   {
     id: "zango",
@@ -28,5 +30,8 @@ export const STORES: Store[] = [
     location: "Zango 0",
     address: "Zango 0, dentro do Parque do Alimenta Angola",
     phones: ["+244 929 819 770", "+244 929 836 105"],
+        photoUrl: "/zango.jfif", // <--- adicione aqui
+
+    
   },
 ];
