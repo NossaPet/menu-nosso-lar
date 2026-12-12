@@ -41,8 +41,17 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { data } = useSuspenseQuery(catalogQuery);
   const { products, environments, settings } = data;
-  const featured = products.filter((product) => product.is_featured).slice(0, 6);
-  const showcase = featured.length > 0 ? featured : products.slice(0, 6);
+    const featured = products.filter((product) => product.is_featured);
+  const pool = featured.length > 0 ? featured : products;
+  const showcase = [...pool]
+    .sort((a, b) => {
+      if (a.price_per_box == null && b.price_per_box == null) return 0;
+      if (a.price_per_box == null) return 1;
+      if (b.price_per_box == null) return -1;
+      return a.price_per_box - b.price_per_box;
+    })
+    .slice(0, 6);
+
   const countFor = (environmentId: string) =>
     products.filter((product) => product.environment_ids.includes(environmentId)).length;
 
