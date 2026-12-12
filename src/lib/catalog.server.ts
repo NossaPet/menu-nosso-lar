@@ -109,10 +109,7 @@ export async function fetchCatalog(): Promise<CatalogData> {
       .eq("is_published", true)
       .order("sort_order")
       .order("name"),
-    db
-      .from("site_settings")
-      .select("whatsapp_number, phone_number, contact_email, address")
-      .maybeSingle(),
+    db.rpc("public_contact_info").maybeSingle(),
   ]);
 
   if (productsRes.error || environmentsRes.error) {

@@ -266,6 +266,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      public_contact_info: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          address: string
+          contact_email: string
+          phone_number: string
+          whatsapp_number: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin"

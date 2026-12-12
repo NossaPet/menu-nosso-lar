@@ -39,3 +39,4 @@ use the editor.
 - Formatting and contact links (price per box, WhatsApp message) live in `src/lib/format.ts` with tests in `src/test/format.test.ts`.
 - Public UI in `src/components/site`, admin UI in `src/components/admin`; admin routes under `src/routes/_authenticated/admin`.
 - Design tokens only (`brand`, `ink`, `font-display`); UI copy in Portuguese.
+- `site_settings` is admin-only by RLS; the public site reads contact fields through the `public_contact_info()` database function. Why: only the chosen contact columns are public; expose a new public field by adding it to that function.
