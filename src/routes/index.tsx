@@ -86,21 +86,6 @@ function Index() {
               Ver ambientes
             </Link>
           </div>
-          <dl
-            className="rise-in mt-14 hidden max-w-3xl grid-cols-3 gap-8 border-t border-ink-foreground/20 pt-6 sm:grid"
-            style={{ animationDelay: "600ms" }}
-          >
-            {[
-              ["Origem", "Mosaicos de tradição espanhola"],
-              ["Clareza", "Preço e conteúdo por caixa"],
-              ["Proximidade", "Atendimento direto com a loja"],
-            ].map(([term, detail]) => (
-              <div key={term}>
-                <dt className="eyebrow text-brand">{term}</dt>
-                <dd className="mt-2 text-base leading-snug text-ink-foreground/75">{detail}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
         <ArrowDown
           aria-hidden
