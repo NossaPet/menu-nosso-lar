@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildTelUrl,
   buildWhatsAppUrl,
+  pickFloatingWhatsAppNumber,
   formatPrice,
   parseDecimalInput,
   productWhatsAppMessage,
@@ -56,5 +57,14 @@ describe("WhatsApp contact", () => {
 describe("friendly addresses", () => {
   it("turns a product name into a clean address", () => {
     expect(slugify("Mosaico Áreas Externas — Modelo A")).toBe("mosaico-areas-externas-modelo-a");
+  });
+});
+
+describe("floating WhatsApp rotation", () => {
+  it("splits clicks 50/50 between the two numbers", () => {
+    expect(pickFloatingWhatsAppNumber(0)).toBe("244929819770");
+    expect(pickFloatingWhatsAppNumber(0.49)).toBe("244929819770");
+    expect(pickFloatingWhatsAppNumber(0.5)).toBe("244929836105");
+    expect(pickFloatingWhatsAppNumber(0.99)).toBe("244929836105");
   });
 });

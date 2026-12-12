@@ -291,3 +291,14 @@
     transform: none;
   }
 }
+
+@keyframes wa-float {
+  0%, 100% { translate: 0 -50%; }
+  50% { translate: 0 calc(-50% - 10px); }
+}
+@utility wa-float {
+  translate: 0 -50%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wa-float 3s ease-in-out infinite;
+  }
+}

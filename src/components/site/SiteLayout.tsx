@@ -4,7 +4,12 @@ import { Home, LayoutGrid, Mail, MessageCircle, Sofa } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { catalogQuery } from "@/lib/catalog-queries";
-import { GENERAL_WHATSAPP_MESSAGE, buildWhatsAppUrl } from "@/lib/format";
+import {
+  FLOATING_WHATSAPP_NUMBERS,
+  GENERAL_WHATSAPP_MESSAGE,
+  buildWhatsAppUrl,
+  pickFloatingWhatsAppNumber,
+} from "@/lib/format";
 
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -36,17 +41,20 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter settings={data?.settings} environments={data?.environments ?? []} />
-      {whatsappUrl ? (
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Conversar pelo WhatsApp"
-          className="fixed bottom-24 right-5 md:bottom-5 z-30 inline-flex size-14 items-center justify-center rounded-full bg-brand text-brand-foreground shadow-lift transition-transform duration-500 ease-soft hover:scale-110"
-        >
-          <MessageCircle className="size-6" strokeWidth={1.5} />
-        </a>
-      ) : null}
+      <a
+        href={buildWhatsAppUrl(FLOATING_WHATSAPP_NUMBERS[0], GENERAL_WHATSAPP_MESSAGE) ?? undefined}
+        onClick={(event) => {
+          // Sorteia um dos dois números a cada clique (50% cada).
+          const url = buildWhatsAppUrl(pickFloatingWhatsAppNumber(), GENERAL_WHATSAPP_MESSAGE);
+          if (url) event.currentTarget.href = url;
+        }}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Conversar pelo WhatsApp"
+        className="wa-float fixed right-4 top-1/2 z-30 inline-flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform duration-500 ease-soft hover:scale-110 sm:right-5"
+      >
+        <MessageCircle className="size-7" strokeWidth={1.75} />
+      </a>
       <nav
         aria-label="Navegação rápida"
         className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-4 rounded-full border border-border bg-card/95 p-1.5 shadow-lift backdrop-blur-md md:hidden"

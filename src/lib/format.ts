@@ -56,3 +56,12 @@ export function buildTelUrl(phone: string | null | undefined): string | null {
   if (cleaned.replace(/\D/g, "").length < 6) return null;
   return `tel:${cleaned}`;
 }
+
+/** WhatsApp numbers of the floating button; each click goes to one of them with equal chance. */
+export const FLOATING_WHATSAPP_NUMBERS = ["244929819770", "244929836105"] as const;
+
+/** Picks one of the floating-button numbers; `random` is a value in [0, 1). */
+export function pickFloatingWhatsAppNumber(random: number = Math.random()): string {
+  const index = Math.min(Math.floor(random * FLOATING_WHATSAPP_NUMBERS.length), FLOATING_WHATSAPP_NUMBERS.length - 1);
+  return FLOATING_WHATSAPP_NUMBERS[index] ?? FLOATING_WHATSAPP_NUMBERS[0];
+}
