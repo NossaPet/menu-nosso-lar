@@ -83,7 +83,7 @@ function CatalogPage() {
   const hasFilters = Boolean(term || activeEnvironment);
   const chip = (active: boolean) =>
     cn(
-      "inline-flex min-h-11 shrink-0 items-center border px-5 text-[0.7rem] font-medium uppercase tracking-[0.2em] transition-all duration-500 ease-soft",
+      "inline-flex min-h-11 shrink-0 items-center rounded-full border px-5 text-sm font-semibold transition-all duration-500 ease-soft",
       active
         ? "border-ink bg-ink text-ink-foreground"
         : "border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground",
