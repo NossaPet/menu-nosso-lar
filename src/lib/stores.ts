@@ -22,6 +22,7 @@ export const STORES: Store[] = [
     address: "Estrada Principal da Camama 1\nFrente ao Multicenter",
     phones: ["+244 929 819 770"],
         photoUrl: "/camama.jpg", // <--- adicione aqui
+     mapsUrl: "https://maps.app.goo.gl/hbA8drs9dK3cxwXh9",
 
   },
   {
