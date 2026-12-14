@@ -171,10 +171,6 @@
     border-color: var(--color-border);
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -205,29 +201,19 @@
 
 /* Scroll reveal: the Reveal component toggles data-visible. */
 @utility reveal {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition:
-    opacity 900ms var(--ease-out-soft),
-    transform 900ms var(--ease-out-soft);
-  will-change: opacity, transform;
-
-  &[data-visible="true"] {
-    opacity: 1;
-    transform: none;
-  }
+  opacity: 1;
 }
 
 @utility page-enter {
-  animation: page-enter 700ms var(--ease-out-soft) both;
+  animation: none;
 }
 
 @utility hero-zoom {
-  animation: hero-zoom 2400ms var(--ease-out-soft) both;
+  animation: none;
 }
 
 @utility rise-in {
-  animation: rise-in 1000ms var(--ease-out-soft) both;
+  animation: none;
 }
 
 @utility link-underline {
