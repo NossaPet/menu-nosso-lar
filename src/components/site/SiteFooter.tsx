@@ -134,9 +134,6 @@ export function SiteFooter({
       <div className="border-t border-ink-foreground/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} NOSSO LAR. Todos os direitos reservados.</p>
-          <Link to="/auth" className="transition-colors hover:text-ink-foreground">
-            Área administrativa
-          </Link>
         </div>
       </div>
     </footer>
