@@ -83,8 +83,7 @@ function Index() {
             className="rise-in mt-8 max-w-xl text-base leading-relaxed text-ink-foreground/80 sm:text-lg"
             style={{ animationDelay: "300ms" }}
           >
-            Uma seleção de mosaicos espanhóis para quem projeta espaços com caráter, do banheiro à
-            fachada.
+            Uma seleção exclusiva de mosaicos espanhóis para quem procura qualidade, elegância e sofisticação em cada detalhe.
           </p>
           <div className="rise-in mt-10 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "450ms" }}>
             <Link to="/catalogo" className={ctaBrand}>
