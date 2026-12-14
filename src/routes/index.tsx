@@ -191,7 +191,7 @@ function Index() {
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               Fale connosco para esclarecer dúvidas sobre modelos, quantidades, acabamentos e disponibilidade.
             </p>
-            <ContactForm settings={settings} />
+            <ContactForm />
           </Reveal>
         </div>
       </section>
