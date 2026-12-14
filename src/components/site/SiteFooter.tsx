@@ -4,6 +4,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import logo from "@/assets/logo.png.asset.json";
 import type { CatalogEnvironment, SiteSettings } from "@/lib/catalog-queries";
 import { GENERAL_WHATSAPP_MESSAGE, buildTelUrl, buildWhatsAppUrl } from "@/lib/format";
+import { STORES } from "@/lib/stores";
 
 export function SiteFooter({
   settings,
@@ -14,7 +15,12 @@ export function SiteFooter({
 }) {
   const whatsappUrl = buildWhatsAppUrl(settings?.whatsapp_number, GENERAL_WHATSAPP_MESSAGE);
   const telUrl = buildTelUrl(settings?.phone_number);
-  const hasContact = Boolean(whatsappUrl || telUrl || settings?.contact_email || settings?.address);
+  const storePhones = STORES.flatMap((store) =>
+    (store.phones ?? []).map((phone) => ({ phone, location: store.location })),
+  );
+  const hasContact = Boolean(
+    storePhones.length > 0 || whatsappUrl || telUrl || settings?.contact_email || settings?.address,
+  );
 
   return (
     <footer className="bg-ink text-ink-foreground">
@@ -84,6 +90,20 @@ export function SiteFooter({
           <h2 className="eyebrow text-brand">Contato</h2>
           {hasContact ? (
             <ul className="mt-6 space-y-4 text-base text-ink-muted">
+              {storePhones.map(({ phone, location }) => (
+                <li key={phone}>
+                  <a
+                    href={buildTelUrl(phone) ?? undefined}
+                    className="inline-flex items-center gap-3 transition-colors hover:text-ink-foreground"
+                  >
+                    <Phone className="size-4 shrink-0 text-brand" strokeWidth={1.5} />
+                    <span>
+                      {phone}
+                      <span className="block text-xs">{location}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
               {whatsappUrl ? (
                 <li>
                   <a
